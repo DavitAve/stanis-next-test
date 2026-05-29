@@ -3,6 +3,7 @@
 
 import { useAppSelector, useAppDispatch } from "../store";
 import { updateQuantity, removeItem, addTileToCart } from "../store/cartSlice";
+import { calculateOrderTotals } from "../utils/calculations";
 
 const DEFAULT_AVAILABLE_TILES = [
   {
@@ -38,13 +39,7 @@ const DEFAULT_AVAILABLE_TILES = [
 export default function CartSection() {
   const dispatch = useAppDispatch();
   const items = useAppSelector((state) => state.cart.items);
-
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.quantity * item.unitPrice,
-    0,
-  );
-  const shipping = subtotal > 500 || subtotal === 0 ? 0 : 25;
-  const grandTotal = subtotal + shipping;
+  const { subtotal, shipping, grandTotal } = calculateOrderTotals(items);
 
   const isAllTilesAdded = DEFAULT_AVAILABLE_TILES.every((defaultTile) => {
     const currentItem = items.find((item) => item.id === defaultTile.id);
