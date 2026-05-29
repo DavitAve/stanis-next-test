@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-sand: #f2eadb;
+  --color-graphite: #2c3539;
+  --color-clay: #eadcc6;
+  --color-sage: #4a746a;
+  --color-terracotta: #c86a4b;
+  --color-denim: #3b597a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,31 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-clay);
+  color: var(--color-graphite);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-graphite) var(--color-clay);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--color-clay);
+  border-radius: 0px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-graphite);
+  border-radius: 0px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-denim);
 }
